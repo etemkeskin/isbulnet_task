@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Handle API routes
+RewriteCond %{REQUEST_URI} ^/api/.*$
+RewriteRule ^api/.*$ api.php [QSA,L]
+
+# Handle main application
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
